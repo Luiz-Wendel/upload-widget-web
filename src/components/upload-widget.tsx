@@ -1,5 +1,5 @@
-import React from "react";
 import * as Collapsible from "@radix-ui/react-collapsible";
+import { motion, useCycle } from "motion/react";
 
 // components
 import { UploadWidgetDropzone } from "./upload-widget-dropzone";
@@ -8,11 +8,30 @@ import { UploadWidgetUploadList } from "./upload-widget-upload-list";
 import { UploadWidgetMinimizedButton } from "./upload-widget-minimized-button";
 
 export function UploadWidget() {
-  const [isWidgetOpen, setIsWidgetOpen] = React.useState(false);
+  const [isWidgetOpen, toggleWidgetOpen] = useCycle(false, true);
 
   return (
-    <Collapsible.Root onOpenChange={setIsWidgetOpen}>
-      <div  className="bg-zinc-900 overflow-hidden w-[360px] rounded-xl shadow-shape">
+    <Collapsible.Root onOpenChange={() => toggleWidgetOpen()}>
+      <motion.div
+        className="bg-zinc-900 overflow-hidden max-w-[360px] rounded-xl shadow-shape"
+        animate={isWidgetOpen ? "open" : "closed"}
+        variants={{
+          open: {
+            width: 360,
+            height: "auto",
+            transition: {
+              duration: 0.1,
+            }
+          },
+          closed: {
+            width: "max-content",
+            height: "auto",
+            transition: {
+              duration: 0.1,
+            }
+          },
+        }}
+      >
         {!isWidgetOpen && <UploadWidgetMinimizedButton />}
 
         <Collapsible.Content>
@@ -26,7 +45,7 @@ export function UploadWidget() {
             <UploadWidgetUploadList />
           </div>
         </Collapsible.Content>
-      </div>
+      </motion.div>
     </Collapsible.Root>
   )
 }
