@@ -20,14 +20,14 @@ export function UploadWidget() {
             width: 360,
             height: "auto",
             transition: {
-              duration: 0.1,
+              duration: 0.5,
             }
           },
           closed: {
             width: "max-content",
             height: "auto",
             transition: {
-              duration: 0.1,
+              duration: 0.5,
             }
           },
         }}
