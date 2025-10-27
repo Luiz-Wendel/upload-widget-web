@@ -5,13 +5,12 @@ import { motion } from "motion/react"
 import CircularProgressBar from "./ui/circular-progress-indicator"
 
 // stores
-import { useUploads } from "../store/uploads"
+import { useUploads, usePendingUploads } from "../store/uploads"
 
 export function UploadWidgetDropzone() {
-  const { addUploads } = useUploads()
-
-  const isThereAnyPendingUpload = false
-  const uploadGlobalPercentage = 66
+  const addUploads = useUploads(store => store.addUploads)
+  const amountOfUploads = useUploads(store => store.uploads.size)
+  const { isThereAnyPendingUpload, globalPercentage } = usePendingUploads()
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     multiple: true,
@@ -41,8 +40,8 @@ export function UploadWidgetDropzone() {
 
         {isThereAnyPendingUpload ? (
           <div className="flex flex-col gap-2.5 items-center">
-            <CircularProgressBar progress={uploadGlobalPercentage} size={56} strokeWidth={4} />
-            <span className="text-xs">Uploading 2 files</span>
+            <CircularProgressBar progress={globalPercentage} size={56} strokeWidth={4} />
+            <span className="text-xs">Uploading {amountOfUploads} files</span>
           </div>
         ) : (
           <>
