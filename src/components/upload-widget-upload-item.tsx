@@ -10,6 +10,7 @@ import { useUploads, type Upload } from "../store/uploads";
 
 // utils
 import { formatBytes } from "../utils/format-byte";
+import { downloadUrl } from "../utils/download-url";
 
 interface UploadWidgetUploadItemProps {
   upload: Upload,
@@ -87,17 +88,10 @@ export function UploadWidgetUploadItem({ upload, uploadId }: UploadWidgetUploadI
         <Button
           aria-disabled={!upload.remoteUrl}
           size="icon-sm"
-          asChild
+          onClick={() => upload.remoteUrl && downloadUrl(upload.remoteUrl)}
         >
-          <a
-            href={upload.remoteUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            download={upload.name}
-          >
-            <Download className="size-4" strokeWidth={1.5} />
-            <span className="sr-only">Download compressed image</span>
-          </a>
+          <Download className="size-4" strokeWidth={1.5} />
+          <span className="sr-only">Download compressed image</span>
         </Button>
 
         <Button
