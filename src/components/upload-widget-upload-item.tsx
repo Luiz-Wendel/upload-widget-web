@@ -36,7 +36,7 @@ export function UploadWidgetUploadItem({ upload, uploadId }: UploadWidgetUploadI
       <div className="flex flex-col gap-1">
         <span className="text-xs font-medium flex items-center gap-1">
           <ImageUp className="size-3 text-zinc-300" strokeWidth={1.5} />
-          <span>{upload.name}</span>
+          <span className="max-w-[180px] truncate">{upload.name}</span>
         </span>
 
         <span className="text-xxs text-zinc-400 flex gap-1.5 items-center">
@@ -82,7 +82,7 @@ export function UploadWidgetUploadItem({ upload, uploadId }: UploadWidgetUploadI
         />
       </Progress.Root>
 
-      <div className="absolute top-2.5 right-2.5 flex items-center gap-1">
+      <div className="absolute top-2 right-2 flex items-center gap-1">
         <Button
           aria-disabled={!upload.remoteUrl}
           size="icon-sm"
