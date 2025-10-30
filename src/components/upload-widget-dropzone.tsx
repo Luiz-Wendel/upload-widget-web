@@ -18,6 +18,7 @@ export function UploadWidgetDropzone() {
       'image/jpeg': [],
       'image/jpg': [],
       'image/png': [],
+      'image/webp': [],
     },
     onDrop: (acceptedFiles) => {
       addUploads(acceptedFiles)
